@@ -1,0 +1,200 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background: #0f1117;
+  color: #e8e8e8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── ヘッダー ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.6em;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82em;
+  color: #888;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.3s;
+}
+
+.dot.connected    { background: #4ade80; }
+.dot.disconnected { background: #f87171; }
+
+/* ── 投票ボタン ── */
+.vote-section {
+  text-align: center;
+}
+
+.lead {
+  font-size: 0.9em;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  flex: 1;
+  padding: 18px 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  color: white;
+}
+
+.btn:hover    { transform: translateY(-2px); opacity: 0.9; }
+.btn:active   { transform: translateY(0); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn.agree    { background: #166534; border-color: #4ade80; }
+.btn.neutral  { background: #713f12; border-color: #fbbf24; }
+.btn.disagree { background: #7f1d1d; border-color: #f87171; }
+
+.btn.selected { filter: brightness(1.4); border-width: 2px; }
+
+.voted-msg {
+  margin-top: 12px;
+  font-size: 0.84em;
+  color: #4ade80;
+  min-height: 1.2em;
+}
+
+/* ── 結果 ── */
+.result-section {
+  background: #1a1d27;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.result-section h2 {
+  font-size: 1em;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.result-section h2 span {
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 32px;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  font-size: 0.88em;
+  color: #bbb;
+  text-align: right;
+}
+
+.bar-wrap {
+  background: #2a2d3a;
+  border-radius: 8px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 8px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.bar.agree    { background: #4ade80; }
+.bar.neutral  { background: #fbbf24; }
+.bar.disagree { background: #f87171; }
+
+.count {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #fff;
+  text-align: right;
+}
+
+/* ── 取り消しボタン ── */
+.btn-cancel {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 0.84em;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-cancel:hover {
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+/* ── ホスト ── */
+.host-section {
+  text-align: center;
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.88em;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-reset:hover {
+  border-color: #f87171;
+  color: #f87171;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vote-live</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ヘッダー -->
+    <header>
+      <h1>vote-live</h1>
+      <div class="status">
+        <span class="dot" id="dot"></span>
+        <span id="status-text">接続中...</span>
+      </div>
+    </header>
+
+    <!-- 投票ボタン -->
+    <section class="vote-section">
+      <p class="lead">あなたの意見を選んでください</p>
+      <div class="buttons">
+        <button class="btn agree"    data-choice="agree">👍 賛成</button>
+        <button class="btn neutral"  data-choice="neutral">🤔 保留</button>
+        <button class="btn disagree" data-choice="disagree">👎 反対</button>
+      </div>
+      <p class="voted-msg" id="voted-msg"></p>
+      <button class="btn-cancel" id="btn-cancel" style="display:none">↩ 取り消す</button>
+    </section>
+
+    <!-- 結果 -->
+    <section class="result-section">
+      <h2>結果 <span id="total">（0票）</span></h2>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="label">👍 賛成</span>
+          <div class="bar-wrap"><div class="bar agree" id="bar-agree"></div></div>
+          <span class="count" id="count-agree">0</span>
+        </div>
+        <div class="bar-row">
+          <span class="label">🤔 保留</span>
+          <div class="bar-wrap"><div class="bar neutral" id="bar-neutral"></div></div>
+          <span class="count" id="count-neutral">0</span>
+        </div>
+        <div class="bar-row">
+          <span class="label">👎 反対</span>
+          <div class="bar-wrap"><div class="bar disagree" id="bar-disagree"></div></div>
+          <span class="count" id="count-disagree">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ホスト専用エリア（?host=true のときだけ表示） -->
+    <section class="host-section" id="host-section" style="display:none">
+      <button class="btn-reset" id="btn-reset">🔄 投票をリセット</button>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

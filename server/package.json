@@ -1,0 +1,13 @@
+{
+  "name": "vote-live-server",
+  "version": "1.0.0",
+  "description": "リアルタイム匿名投票ツール サーバー",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
